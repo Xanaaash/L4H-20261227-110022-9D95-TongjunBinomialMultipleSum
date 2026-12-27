@@ -1,0 +1,183 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n\\geq 4",
+      "id": "range",
+      "lean_fragment": "∀ n : Nat, 4 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{n-1}{j}",
+      "id": "row",
+      "lean_fragment": "Nat.choose (n - 1) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum^{n-1}_{j=0}\\sum^{n-j-2}_{\\ell=0}",
+      "id": "double",
+      "lean_fragment": "∑ j ∈ Finset.range (n - r), ∑ l ∈ Finset.range (n - r - 1 - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{2n-2}{n-3}",
+      "id": "left",
+      "lean_fragment": "(Nat.choose (2 * n - 2) (n - 3) : ℚ) * tongjunDouble n 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{2n-2}{n-1}\\sum^{n-3}_{j=0}\\sum^{n-j-4}_{\\ell=0}",
+      "id": "right",
+      "lean_fragment": "(Nat.choose (2 * n - 2) (n - 1) : ℚ) * tongjunDouble n 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum^{n-1}_{\\ell=2}\\sum^{\\ell-1}_{k=1}\\sum^{k-1}_{j=0}",
+      "id": "triples",
+      "lean_fragment": "∑ l ∈ Finset.range n, ∑ k ∈ Finset.range l, ∑ j ∈ Finset.range k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\ell-k)(\\ell-j)",
+      "id": "first",
+      "lean_fragment": "(l - k) * (l - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(k+1)(\\ell+1)(n-j)(n-\\ell)",
+      "id": "denone",
+      "lean_fragment": "(k + 1) * (l + 1) * (n - j) * (n - l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\binom{n-1}{\\ell})^{2}",
+      "id": "repeatone",
+      "lean_fragment": "tongjunBinom n l ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(k-j)(\\ell-k)",
+      "id": "second",
+      "lean_fragment": "(k - j) * (l - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(k+1)(\\ell+1)(n-k)(n-j)",
+      "id": "dentwo",
+      "lean_fragment": "(k + 1) * (l + 1) * (n - k) * (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\binom{n-1}{k})^{2}",
+      "id": "repeattwo",
+      "lean_fragment": "tongjunBinom n k ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum^{n-1}_{m=3}\\sum^{m-1}_{\\ell=2}",
+      "id": "quadruples",
+      "lean_fragment": "∑ m ∈ Finset.range n, ∑ l ∈ Finset.range m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\ell-j)(m-k)",
+      "id": "third",
+      "lean_fragment": "(l - j) * (m - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(k+1)(m+1)(n-\\ell)(n-j)",
+      "id": "denthree",
+      "lean_fragment": "(k + 1) * (m + 1) * (n - l) * (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{n-1}{m}\\binom{n-1}{\\ell}\\binom{n-1}{k}\\binom{n-1}{j}",
+      "id": "product",
+      "lean_fragment": "tongjunBinom n m * tongjunBinom n l * tongjunBinom n k * tongjunBinom n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=2n^{2}",
+      "id": "firstfactor",
+      "lean_fragment": "2 * (n : ℚ) ^ 2 * tongjunFirst n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+n^{2}",
+      "id": "secondfactor",
+      "lean_fragment": "(n : ℚ) ^ 2 * tongjunSecond n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "+2n^{2}",
+      "id": "thirdfactor",
+      "lean_fragment": "2 * (n : ℚ) ^ 2 * tongjunThird n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fff5114fdf33c1996b7254ab53d3481cb885965b",
+  "reading": {
+    "en": {
+      "contribution": "The identity connects two partial convolutions of a row of Pascal’s triangle with weighted products at three or four distinct positions in that row.",
+      "credit": "tongjun asked the determinant version on MathOverflow and then posted the expanded identity. Johannes Trost checked the latter from four through one hundred. Carlo Beenakker simplified the first double sum. Peter Taylor and GChromodynamics discussed recurrences.",
+      "motivation": "The two sums on the left use different bounds on the sum of their indices. Why would their weighted difference equal a sum over strictly ordered triples and quadruples?",
+      "statement": "For an integer $n\\ge4$, put $B_i=\\binom{n-1}{i}$ for $0\\le i<n$. Define the following sums and weight, with all indices in this range. An empty sum is zero.\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\nDoes the following identity hold for every such $n$?\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$",
+      "title": "A binomial identity with two triple sums and a quadruple sum"
+    },
+    "zh": {
+      "contribution": "这条恒等式把杨辉三角中两个不同的部分卷积与同一行中三个或四个不同位置的加权乘积联系起来。",
+      "credit": "tongjun 先在 MathOverflow 提出行列式版本，随后写出展开式。Johannes Trost 对展开式从四验算到一百。Carlo Beenakker 化简了第一个二重和，Peter Taylor 和 GChromodynamics 讨论了递推方法。",
+      "motivation": "左边两个二重和对下标之和给出不同上界。为什么它们的加权差恰好可以写成严格递增的三元组与四元组上的和？",
+      "statement": "任取整数 $n\\ge4$，对 $0\\le i<n$ 记 $B_i=\\binom{n-1}{i}$。下列各式的下标均为这个范围内的整数，空和为零。定义\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\n是否每个这样的 $n$ 都满足下式？\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$",
+      "title": "两个三重和与一个四重和的二项式恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-110022-9D95-TongjunBinomialMultipleSum",
+  "review_scope": {
+    "boundary_cases": "At four the left side is six times twenty two minus twenty times one. Each triple sum has four terms and the quadruple sum has one. The last inner sum in each double sum is empty. The largest index is strictly less than the row length, so every denominator is positive.",
+    "correspondence": {
+      "conclusion": "The weighted difference of the two double sums equals the combination of the two triple sums and the quadruple sum for all permitted inputs.",
+      "correspondence": "In the double sums the auxiliary parameter is zero and two respectively. Their inner range has length one less than the row length minus the auxiliary parameter and the outer index. The last length is zero. In the other sums each successive range ends strictly before the preceding index, so empty ranges remove precisely the missing lower indices. The first triple weight repeats the largest index, the second repeats the middle index and the quadruple weight uses four distinct indices. In the compact expression the first two arguments of the weight give the two factors subtracted from the row length in the denominator. The last two arguments give the factors increased by one. All differences in the weights are positive before conversion to rationals. The coefficients after factoring out the square of the parameter are two, one and two.",
+      "definitions": "The parameter and indices are natural numbers. Each binomial coefficient is taken in the indicated row and then viewed as a rational number. All sums are finite.",
+      "hypotheses": "The parameter is an integer at least four. Each integer satisfying this condition is a natural number.",
+      "reviewer": "site-review-facwRInh-2r14MexvsNi9U6Evzsi_ucJaoIYL1rObTQ",
+      "scope": "At four the left side is six times twenty two minus twenty times one. Each triple sum has four terms and the quadruple sum has one. The last inner sum in each double sum is empty. The largest index is strictly less than the row length, so every denominator is positive.",
+      "source_statement": "For an integer $n\\ge4$, put $B_i=\\binom{n-1}{i}$ for $0\\le i<n$. Define the following sums and weight, with all indices in this range. An empty sum is zero.\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\nDoes the following identity hold for every such $n$?\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$"
+    },
+    "dependencies": "Binomial coefficients, finite sums and rational arithmetic.",
+    "domains": "The parameter and indices are natural numbers. Each binomial coefficient is taken in the indicated row and then viewed as a rational number. All sums are finite.",
+    "nonvacuity": "At four both expressions evaluate to one hundred and twelve. At five both give one thousand nine hundred and seventy four.",
+    "preparer": "site-publication-fff5114fdf33c1996b7254ab53d3481cb885965b",
+    "reviewer": "site-review-facwRInh-2r14MexvsNi9U6Evzsi_ucJaoIYL1rObTQ",
+    "source_sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5",
+    "target_digest": "4f4d542fcfc4f359c6e54699b38f11bc22ad46cd5b19718545c7f2350ae81a4a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "tongjun"
+    ],
+    "locator": "MathOverflow 483192, first revision, the request for a proof, the full displayed equation and the condition immediately below it.",
+    "path": "README.md",
+    "prior_credit": "tongjun asked the determinant version on MathOverflow and then posted the expanded identity. Johannes Trost checked the latter from four through one hundred. Carlo Beenakker simplified the first double sum. Peter Taylor and GChromodynamics discussed recurrences.",
+    "revision": "fff5114fdf33c1996b7254ab53d3481cb885965b",
+    "sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5"
+  },
+  "source_digest": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5",
+  "sources": {
+    "README.md": {
+      "sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Rat.Defs\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.Order.Field.Rat\n\ndef tongjunBinom (n i : Nat) : ℚ := (Nat.choose (n - 1) i : ℚ)\n\ndef tongjunDouble (n r : Nat) : ℚ :=\n  ∑ j ∈ Finset.range (n - r), ∑ l ∈ Finset.range (n - r - 1 - j),\n    tongjunBinom n j * tongjunBinom n l\n\ndef tongjunFirst (n : Nat) : ℚ :=\n  ∑ l ∈ Finset.range n, ∑ k ∈ Finset.range l, ∑ j ∈ Finset.range k,\n    (((l - k) * (l - j) : Nat) : ℚ) /\n      (((k + 1) * (l + 1) * (n - j) * (n - l) : Nat) : ℚ) *\n      tongjunBinom n l ^ 2 * tongjunBinom n k * tongjunBinom n j\n\ndef tongjunSecond (n : Nat) : ℚ :=\n  ∑ l ∈ Finset.range n, ∑ k ∈ Finset.range l, ∑ j ∈ Finset.range k,\n    (((k - j) * (l - k) : Nat) : ℚ) /\n      (((k + 1) * (l + 1) * (n - k) * (n - j) : Nat) : ℚ) *\n      tongjunBinom n l * tongjunBinom n k ^ 2 * tongjunBinom n j\n\ndef tongjunThird (n : Nat) : ℚ :=\n  ∑ m ∈ Finset.range n, ∑ l ∈ Finset.range m, ∑ k ∈ Finset.range l, ∑ j ∈ Finset.range k,\n    (((l - j) * (m - k) : Nat) : ℚ) /\n      (((k + 1) * (m + 1) * (n - l) * (n - j) : Nat) : ℚ) *\n      tongjunBinom n m * tongjunBinom n l * tongjunBinom n k * tongjunBinom n j\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 4 ≤ n →\n    (Nat.choose (2 * n - 2) (n - 3) : ℚ) * tongjunDouble n 0 -\n      (Nat.choose (2 * n - 2) (n - 1) : ℚ) * tongjunDouble n 2 =\n    2 * (n : ℚ) ^ 2 * tongjunFirst n +\n      (n : ℚ) ^ 2 * tongjunSecond n +\n      2 * (n : ℚ) ^ 2 * tongjunThird n\n",
+    "state": "preparing",
+    "target_digest": "4f4d542fcfc4f359c6e54699b38f11bc22ad46cd5b19718545c7f2350ae81a4a"
+  },
+  "target_id": "proposition"
+}
