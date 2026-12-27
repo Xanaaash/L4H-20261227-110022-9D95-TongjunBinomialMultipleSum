@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-110022-9D95-TongjunBinomialMultipleSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4f4d542fcfc4f359c6e54699b38f11bc22ad46cd5b19718545c7f2350ae81a4a",
+      "source": {
+        "revision": "fff5114fdf33c1996b7254ab53d3481cb885965b",
+        "path": "README.md",
+        "sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5",
+        "authors": [
+          "tongjun"
+        ],
+        "locator": "MathOverflow 483192, first revision, the request for a proof, the full displayed equation and the condition immediately below it.",
+        "prior_credit": "tongjun asked the determinant version on MathOverflow and then posted the expanded identity. Johannes Trost checked the latter from four through one hundred. Carlo Beenakker simplified the first double sum. Peter Taylor and GChromodynamics discussed recurrences."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge4$, put $B_i=\\binom{n-1}{i}$ for $0\\le i<n$. Define the following sums and weight, with all indices in this range. An empty sum is zero.\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\nDoes the following identity hold for every such $n$?\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$",
+          "title": "A binomial identity with two triple sums and a quadruple sum",
+          "value": "The identity connects two partial convolutions of a row of Pascal’s triangle with weighted products at three or four distinct positions in that row."
+        },
+        "zh": {
+          "statement": "任取整数 $n\\ge4$，对 $0\\le i<n$ 记 $B_i=\\binom{n-1}{i}$。下列各式的下标均为这个范围内的整数，空和为零。定义\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\n是否每个这样的 $n$ 都满足下式？\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$",
+          "title": "两个三重和与一个四重和的二项式恒等式",
+          "value": "这条恒等式把杨辉三角中两个不同的部分卷积与同一行中三个或四个不同位置的加权乘积联系起来。"
+        }
+      }
+    }
+  }
 }
