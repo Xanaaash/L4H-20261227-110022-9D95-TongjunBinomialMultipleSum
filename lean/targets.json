@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4f4d542fcfc4f359c6e54699b38f11bc22ad46cd5b19718545c7f2350ae81a4a",
-      "source": {
-        "revision": "fff5114fdf33c1996b7254ab53d3481cb885965b",
-        "path": "README.md",
-        "sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5",
-        "authors": [
-          "tongjun"
-        ],
-        "locator": "MathOverflow 483192, first revision, the request for a proof, the full displayed equation and the condition immediately below it.",
-        "prior_credit": "tongjun asked the determinant version on MathOverflow and then posted the expanded identity. Johannes Trost checked the latter from four through one hundred. Carlo Beenakker simplified the first double sum. Peter Taylor and GChromodynamics discussed recurrences."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge4$, put $B_i=\\binom{n-1}{i}$ for $0\\le i<n$. Define the following sums and weight, with all indices in this range. An empty sum is zero.\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\nDoes the following identity hold for every such $n$?\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$",
@@ -35,7 +23,43 @@
           "title": "两个三重和与一个四重和的二项式恒等式",
           "value": "这条恒等式把杨辉三角中两个不同的部分卷积与同一行中三个或四个不同位置的加权乘积联系起来。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At four the left side is six times twenty two minus twenty times one. Each triple sum has four terms and the quadruple sum has one. The last inner sum in each double sum is empty. The largest index is strictly less than the row length, so every denominator is positive.",
+        "correspondence": {
+          "conclusion": "The weighted difference of the two double sums equals the combination of the two triple sums and the quadruple sum for all permitted inputs.",
+          "correspondence": "In the double sums the auxiliary parameter is zero and two respectively. Their inner range has length one less than the row length minus the auxiliary parameter and the outer index. The last length is zero. In the other sums each successive range ends strictly before the preceding index, so empty ranges remove precisely the missing lower indices. The first triple weight repeats the largest index, the second repeats the middle index and the quadruple weight uses four distinct indices. In the compact expression the first two arguments of the weight give the two factors subtracted from the row length in the denominator. The last two arguments give the factors increased by one. All differences in the weights are positive before conversion to rationals. The coefficients after factoring out the square of the parameter are two, one and two.",
+          "definitions": "The parameter and indices are natural numbers. Each binomial coefficient is taken in the indicated row and then viewed as a rational number. All sums are finite.",
+          "hypotheses": "The parameter is an integer at least four. Each integer satisfying this condition is a natural number.",
+          "reviewer": "site-review-facwRInh-2r14MexvsNi9U6Evzsi_ucJaoIYL1rObTQ",
+          "scope": "At four the left side is six times twenty two minus twenty times one. Each triple sum has four terms and the quadruple sum has one. The last inner sum in each double sum is empty. The largest index is strictly less than the row length, so every denominator is positive.",
+          "source_statement": "For an integer $n\\ge4$, put $B_i=\\binom{n-1}{i}$ for $0\\le i<n$. Define the following sums and weight, with all indices in this range. An empty sum is zero.\n$$D_r=\\sum_{j=0}^{n-r-1}\\sum_{i=0}^{n-r-2-j}B_jB_i,\\qquad r\\in\\{0,2\\}.$$\n$$F(a,b,c,d)=\\frac{(a-b)(c-d)B_a B_b B_c B_d}{(n-a)(n-b)(c+1)(d+1)}.$$\n$$T=\\sum_{0\\le j<k<\\ell<n}\\bigl(2F(\\ell,j,\\ell,k)+F(k,j,\\ell,k)\\bigr).$$\n$$Q=\\sum_{0\\le j<k<\\ell<m<n}F(\\ell,j,m,k).$$\nDoes the following identity hold for every such $n$?\n$$\\binom{2n-2}{n-3}D_0-\\binom{2n-2}{n-1}D_2=n^2(T+2Q).$$"
+        },
+        "dependencies": "Binomial coefficients, finite sums and rational arithmetic.",
+        "domains": "The parameter and indices are natural numbers. Each binomial coefficient is taken in the indicated row and then viewed as a rational number. All sums are finite.",
+        "evidence": {
+          "audit_sha256": "b70066ad4564fb42b5546f9f741f7e65814c785570d401c49d0f9a394ac9df9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63320d835c54240c0ced5e1eb896fe2df19a25589dda2ba05bc504bf6499fd9d"
+        },
+        "nonvacuity": "At four both expressions evaluate to one hundred and twelve. At five both give one thousand nine hundred and seventy four.",
+        "preparer": "site-publication-fff5114fdf33c1996b7254ab53d3481cb885965b",
+        "reviewer": "site-review-facwRInh-2r14MexvsNi9U6Evzsi_ucJaoIYL1rObTQ",
+        "source_sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5",
+        "target_digest": "4f4d542fcfc4f359c6e54699b38f11bc22ad46cd5b19718545c7f2350ae81a4a"
+      },
+      "source": {
+        "authors": [
+          "tongjun"
+        ],
+        "locator": "MathOverflow 483192, first revision, the request for a proof, the full displayed equation and the condition immediately below it.",
+        "path": "README.md",
+        "prior_credit": "tongjun asked the determinant version on MathOverflow and then posted the expanded identity. Johannes Trost checked the latter from four through one hundred. Carlo Beenakker simplified the first double sum. Peter Taylor and GChromodynamics discussed recurrences.",
+        "revision": "fff5114fdf33c1996b7254ab53d3481cb885965b",
+        "sha256": "744cda7135c4aabecb12dd2ef0a4f98589d5fc0d5ee2e8910a8c218365a981b5"
+      },
+      "state": "ready",
+      "target_digest": "4f4d542fcfc4f359c6e54699b38f11bc22ad46cd5b19718545c7f2350ae81a4a"
     }
   }
 }
